@@ -1,0 +1,51 @@
+# Data and Spark temporary files
+data/raw/*
+data/silver/*
+data/features/*
+data/predictions/*
+data/tmp/*
+data/sample/*
+data/raw/**/*
+data/silver/**/*
+data/features/**/*
+data/predictions/**/*
+data/tmp/**/*
+data/sample/**/*
+!data/**/
+!data/**/.gitkeep
+*.csv.bz2
+*.parquet
+*.crc
+
+# Models and MLflow artifacts
+models/artifacts/*
+models/metadata/*
+models/metrics/*
+models/mlruns/*
+models/logs/*
+models/artifacts/**/*
+models/metadata/**/*
+models/metrics/**/*
+models/mlruns/**/*
+models/logs/**/*
+!models/**/
+!models/**/.gitkeep
+
+# Secrets and local environment
+.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and OS
+.vscode/
+.DS_Store
+Thumbs.db
