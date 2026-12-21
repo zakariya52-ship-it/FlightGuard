@@ -1,0 +1,63 @@
+sampling:
+  default_sample_fraction: 0.02
+  train_seed: 42
+  test_seed: 7
+  learning_curve_fractions: [0.001, 0.005, 0.02, 0.1, 0.3]
+  learning_curve_seed: 1
+  persist_level: "MEMORY_AND_DISK"
+
+max_bins: 400
+
+classifiers:
+  LogisticRegression:
+    maxIter: 50
+    regParam: 0.01
+    elasticNetParam: 0.0
+  LinearSVC:
+    maxIter: 50
+    regParam: 0.01
+  NaiveBayes:
+    modelType: "multinomial"
+    smoothing: 1.0
+  DecisionTree:
+    maxDepth: 8
+    maxBins: 400
+    maxMemoryInMB: 256
+  RandomForest:
+    numTrees: 40
+    maxDepth: 8
+    maxBins: 400
+    subsamplingRate: 0.7
+    maxMemoryInMB: 256
+  GBT:
+    maxIter: 40
+    maxDepth: 6
+    maxBins: 400
+    stepSize: 0.1
+    checkpointInterval: 10
+    maxMemoryInMB: 256
+  MLP:
+    hidden_layer: 16
+    output_classes: 2
+    maxIter: 60
+    blockSize: 256
+    seed: 42
+  FM:
+    factorSize: 4
+    maxIter: 50
+    stepSize: 0.05
+    seed: 42
+
+gbt_tuning:
+  strategy: "TrainValidationSplit"
+  maxDepth: [4, 6]
+  maxIter: [30, 60]
+  trainRatio: 0.8
+  parallelism: 1
+  seed: 42
+
+evaluation_metrics: ["areaUnderROC", "areaUnderPR", "f1"]
+
+quality_gate:
+  min_auc: 0.60
+  on_failure_exit_code: 3

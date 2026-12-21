@@ -1,0 +1,13 @@
+app_name: "TP01-Retards-Vols"
+master: "local[4]"
+driver_memory: "3g"
+max_result_size: "512m"
+shuffle_partitions: 32
+predict_shuffle_partitions: 16
+adaptive_enabled: true
+adaptive_coalesce_partitions: true
+max_partition_bytes: "64m"
+memory_fraction: 0.6
+serializer: "org.apache.spark.serializer.KryoSerializer"
+local_dir: "/data/tmp/spark"
+checkpoint_dir: "/data/tmp/checkpoints"

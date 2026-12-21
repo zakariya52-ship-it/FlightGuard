@@ -1,0 +1,28 @@
+services:
+  spark:
+    image: quay.io/jupyter/pyspark-notebook:spark-3.5.3
+    container_name: spark-tp
+    user: root
+    restart: unless-stopped
+    environment:
+      JUPYTER_TOKEN: "bigdata"
+      CHOWN_EXTRA: "/data,/scripts,/models"
+      CHOWN_EXTRA_OPTS: "-R"
+      SPARK_LOCAL_DIRS: "/data/tmp/spark"
+      PYSPARK_PYTHON: "python3"
+      PYSPARK_DRIVER_PYTHON: "python3"
+    ports:
+      - "8888:8888"
+      - "4040:4040"
+      - "4041:4041"
+    volumes:
+      - ./data:/data
+      - ./scripts:/scripts
+      - ./models:/models
+      - ./src:/src
+      - ./configs:/configs
+      - ./notebooks:/home/jovyan/work
+    mem_limit: 6g
+    memswap_limit: 6g
+    cpus: 4
+    shm_size: "512m"
