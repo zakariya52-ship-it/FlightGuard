@@ -1,0 +1,31 @@
+derived_columns: ["dep_hour", "arr_hour", "month", "dow", "day"]
+
+categorical_columns:
+  - "UniqueCarrier"
+  - "Origin"
+  - "Dest"
+categorical_indexer:
+  handleInvalid: "keep"
+
+one_hot_encoded_columns:
+  - "UniqueCarrier_idx"
+  - "Origin_idx"
+  - "Dest_idx"
+  - "dep_hour"
+  - "arr_hour"
+  - "month"
+  - "dow"
+one_hot_encoder:
+  handleInvalid: "keep"
+
+numerical_columns:
+  - "Distance"
+  - "CRSElapsedTime"
+  - "day"
+numerical_transformers:
+  assembler: "VectorAssembler"
+  scaler: "MinMaxScaler"
+
+output_feature_vectors:
+  linear: "features_lin"
+  tree: "features_tree"

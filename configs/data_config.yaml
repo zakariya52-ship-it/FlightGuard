@@ -1,0 +1,63 @@
+paths:
+  raw_dir: "/data/flights/raw"
+  sample_dir: "/data/sample/flights"
+  parquet_dir: "/data/flights/parquet"
+  predictions_dir: "/data/flights/predictions"
+  models_dir: "/models/tp01"
+  logs_dir: "/models/logs"
+
+temporal_split:
+  train_years: [2005, 2006, 2007]
+  test_year: 2008
+
+selected_columns:
+  - "Year"
+  - "Month"
+  - "DayofMonth"
+  - "DayOfWeek"
+  - "CRSDepTime"
+  - "CRSArrTime"
+  - "UniqueCarrier"
+  - "FlightNum"
+  - "Origin"
+  - "Dest"
+  - "Distance"
+  - "CRSElapsedTime"
+  - "ArrDelay"
+  - "Cancelled"
+  - "Diverted"
+
+deduplication_key:
+  - "Year"
+  - "Month"
+  - "DayofMonth"
+  - "UniqueCarrier"
+  - "FlightNum"
+  - "Origin"
+  - "CRSDepTime"
+
+dropna_subset:
+  - "ArrDelay"
+  - "CRSDepTime"
+  - "CRSArrTime"
+  - "Distance"
+  - "CRSElapsedTime"
+  - "UniqueCarrier"
+  - "Origin"
+  - "Dest"
+
+outlier_filters:
+  Distance: [10, 5000]
+  CRSElapsedTime: [10, 1000]
+  CRSDepTime: [0, 2400]
+  CRSArrTime: [0, 2400]
+
+target:
+  delay_threshold_minutes: 15
+
+quality_gates:
+  min_rows_per_train_year: 1000000
+  max_missing_arr_delay_rate: 0.05
+  min_delay_rate: 0.10
+  max_delay_rate: 0.35
+  on_failure_exit_code: 2
