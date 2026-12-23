@@ -48,4 +48,4 @@ venv/
 # IDE and OS
 .vscode/
 .DS_Store
-Thumbs.db
+Thumbs.db.idea/
