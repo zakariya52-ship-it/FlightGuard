@@ -48,6 +48,12 @@ venv/
 # IDE and OS
 .vscode/
 .DS_Store
+
+
 Thumbs.db
+.idea/
+
 # Full data (shared via Drive)
 data/flights/
+
+
