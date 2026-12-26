@@ -28,7 +28,7 @@ def create_categorical_stages():
             "UniqueCarrier_vec",
             "Origin_vec",
             "Dest_vec"
-        ]
+        ]  ,      handleInvalid="keep"
     )
 
     return indexers + [encoder]
