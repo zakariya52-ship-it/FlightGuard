@@ -2,7 +2,6 @@ from pyspark.sql import functions as F
 from pyspark.sql.functions import when, col
 
 def create_numerical_features(df):
-    df = spark.read.parquet("/data/flights/parquet_clean/*")
     df = df.withColumn(
         "dep_hour",
         F.floor(F.col("CRSDepTime") / 100)
