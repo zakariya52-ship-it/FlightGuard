@@ -1,7 +1,7 @@
 paths:
   raw_dir: "/data/flights/raw"
   sample_dir: "/data/sample/flights"
-  parquet_dir: "/data/flights/parquet"
+  parquet_dir: "/data/flights/parquet_clean"
   predictions_dir: "/data/flights/predictions"
   models_dir: "/models/tp01"
   logs_dir: "/models/logs"

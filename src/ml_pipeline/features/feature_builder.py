@@ -10,7 +10,7 @@ def create_feature_assembler():
         inputCols=NUMERIC_COLS + [
             col + "_vec" for col in CATEGORICAL_COLS
         ],
-        outputCol="features",
+        outputCol="features_tree",
         handleInvalid="keep"
     )
 
